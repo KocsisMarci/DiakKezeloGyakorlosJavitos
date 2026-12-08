@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,8 +11,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System.IO;
-using System.Text.Json;
 namespace DiakKezelo
 {
     /// <summary>
@@ -63,5 +64,41 @@ namespace DiakKezelo
             dataGrid.ItemsSource =diakok;
 
         }
+
+        private void hozzaadas(object sender, RoutedEventArgs e)
+        {
+
+            try
+            {
+                Nev nev = new Nev(knev.Text, vnev.Text);
+                Diak ujDiak = new Diak(nev, tel.Text, email.Text, int.Parse(zspenz.Text), teltipus.SelectedValue.ToString());
+
+                diakok.Add(ujDiak);
+
+                dataGrid.Items.Refresh();
+
+
+
+            }
+
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
+        }
+
+
+        public void torles(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                diakok.Remove((Diak)dataGrid.SelectedItem);
+            }
+            dataGrid.Items.Refresh();
+        }
+
+
+
     }
 }

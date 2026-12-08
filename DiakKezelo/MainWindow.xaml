@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiakKezelo"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="550" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"></ColumnDefinition>
@@ -13,7 +13,34 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0">
-            <Button Content="Beolvasás" Margin="10" Click="beolvas"></Button>
+            <Button Content="Beolvasás" Margin="5" Click="beolvas"></Button>
+            <Label Content="Vezetéknév" Margin="5"></Label>
+            <TextBox x:Name="vnev" Margin="5"></TextBox>
+            
+            <Label Content="Keresztnév" Margin="5"></Label>
+            <TextBox x:Name="knev" Margin="5"></TextBox>
+
+            <Label Content="Telefonszám" Margin="5"></Label>
+            <TextBox x:Name="tel" Margin="5"></TextBox>
+
+            <Label Content="Email cím" Margin="5"></Label>
+            <TextBox x:Name="email" Margin="5"></TextBox>
+
+            <Label Content="Zsebpénz" Margin="5"></Label>
+            <TextBox x:Name="zspenz" Margin="5"></TextBox>
+
+
+            <Label Content="Telefon típus" Margin="5"></Label>
+            <ComboBox x:Name="teltipus" Margin="5">
+                <ComboBoxItem Content="ipad"></ComboBoxItem>
+                <ComboBoxItem Content="android"></ComboBoxItem>
+                <ComboBoxItem Content="egyéb"></ComboBoxItem>
+
+            </ComboBox>
+
+                <Button Content="Hozzáadás" Click="hozzaadas"></Button>
+            <Button Content="Törlés" Click="torles"></Button>
+
         </StackPanel>
 
         <DataGrid x:Name="dataGrid" Grid.Column="1"></DataGrid>
