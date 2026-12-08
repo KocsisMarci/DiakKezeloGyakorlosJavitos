@@ -38,11 +38,12 @@
 
             </ComboBox>
 
-                <Button Content="Hozzáadás" Click="hozzaadas"></Button>
+            <Button Content="Hozzáadás" Click="hozzaadas"></Button>
             <Button Content="Törlés" Click="torles"></Button>
+            <Button Content="Módosítás" Click="modositas"></Button>
 
         </StackPanel>
 
-        <DataGrid x:Name="dataGrid" Grid.Column="1"></DataGrid>
+        <DataGrid x:Name="dataGrid" SelectionChanged="valtas" Grid.Column="1"></DataGrid>
     </Grid>
 </Window>

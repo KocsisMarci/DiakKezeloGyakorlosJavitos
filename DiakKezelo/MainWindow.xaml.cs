@@ -65,6 +65,17 @@ namespace DiakKezelo
 
         }
 
+        private void jsonbeMent(object sender, RoutedEventArgs e) {
+            var options = new JsonSerializerOptions { 
+                    WriteIndented=true,
+                     Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+
+            string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok);
+
+            File.WriteAllText("diakok.json", fajlba);
+        }
+
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
 
@@ -76,6 +87,7 @@ namespace DiakKezelo
                 diakok.Add(ujDiak);
 
                 dataGrid.Items.Refresh();
+                jsonbeMent(sender, e);
 
 
 
@@ -89,16 +101,52 @@ namespace DiakKezelo
         }
 
 
-        public void torles(object sender, RoutedEventArgs e)
+        private void torles(object sender, RoutedEventArgs e)
         {
-            if (dataGrid.SelectedItem is Diak)
+            try
             {
-                diakok.Remove((Diak)dataGrid.SelectedItem);
+                if (dataGrid.SelectedItem is Diak)
+                {
+                    diakok.Remove((Diak)dataGrid.SelectedItem);
+                }
+                dataGrid.Items.Refresh();
+
+                jsonbeMent(sender, e);
             }
-            dataGrid.Items.Refresh();
+
+
+            catch (Exception ex) {
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
 
+
+
+        private void valtas(object sender, RoutedEventArgs e) {
+            if (dataGrid.SelectedItem is Diak) {
+                Diak diak = (Diak)dataGrid.SelectedItem;
+
+                vnev.Text = diak.név.vezetéknév;
+
+                knev.Text = diak.név.keresztnév;
+
+                tel.Text = diak.telefonszám;
+
+                email.Text = diak.emailcím;
+
+                zspenz.Text = diak.zsebpénz.ToString();
+
+                teltipus.Text = diak.telefonTípus.ToString();
+
+            }
+        }
+
+        private void modositas(object sender, RoutedEventArgs e) {
+            torles(sender, e);
+
+            hozzaadas(sender, e);
+        }
 
     }
 }
